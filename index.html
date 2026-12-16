@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 8 revision</title>
+<meta name="claude:search" content="A pastel revision page for Unit 8, Use Existing Software Components, of a software development diploma. Trainees read short notes on Java tools, OOP, the SDLC, methodologies, libraries, patterns and repositories, answer a self-marking quiz with explanations, and flip English–Arabic flashcards. It looks like a cute pastel website mock-up with a heart badge and candy colours.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Questrial&family=Noto+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1829);--card:light-dark(#f8f6e1,#2a2340);--panel:light-dark(#fff,#352c4f);--ink:light-dark(#4a2d6b,#f3ecff);--soft:light-dark(#7d6a92,#c7b9e0);--pink:light-dark(#fcc6dc,#a8527e);--mint:light-dark(#b2f5ea,#2f7d72);--sun:light-dark(#fff3a6,#8a7a2c);--peach:light-dark(#fde6d8,#5a3b4a);--coral:light-dark(#f28b82,#ff9e96);--pur:light-dark(#8a4bd6,#c79bff);--line:light-dark(#8a4bd6,#b98af5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Questrial,Poppins,sans-serif;font-weight:400;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--pur);outline-offset:2px}
+.ar{font-family:"Noto Sans Arabic",Poppins,sans-serif;direction:rtl}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.deco{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.deco svg{position:absolute}
+@media(max-width:700px){.deco{opacity:.45}}
+.wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:clamp(16px,4vw,56px) clamp(12px,3vw,40px)}
+.card{background:var(--card);border-radius:clamp(28px,5vw,64px);box-shadow:0 30px 60px -20px rgba(120,80,140,.35);overflow:hidden;position:relative}
+.wave{position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(90deg,var(--sun),var(--peach) 55%,var(--pink));opacity:.75;clip-path:path('M0 60 C 300 0 520 140 900 120 C 1300 100 1500 160 2000 200 L2000 2000 L0 2000 Z');pointer-events:none}
+header{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:28px clamp(16px,4vw,56px) 0}
+nav{display:flex;gap:clamp(14px,3vw,44px);flex-wrap:wrap}
+nav a{font-family:Questrial,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--coral);text-decoration:none;font-size:clamp(13px,1.3vw,17px);padding:10px 0}
+nav a:hover{color:var(--pur)}
+nav.r{justify-content:flex-end}
+.badge{width:clamp(150px,17vw,230px)}
+.search{position:absolute;right:clamp(16px,4vw,56px);top:14px;display:flex;align-items:center;gap:8px}
+.search input{border:0;border-radius:99px;background:var(--peach);color:var(--ink);padding:8px 16px;font:16px Poppins,sans-serif;width:min(220px,42vw)}
+.search input::placeholder{color:var(--coral)}
+@media(max-width:760px){header{grid-template-columns:1fr;justify-items:center;padding-top:64px}nav,nav.r{justify-content:center}.badge{order:-1}}
+</style>
+<div class="deco" aria-hidden="true">
+<svg style="left:-40px;top:8%" width="180" height="320" viewBox="0 0 180 320"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcc0e6"/><stop offset="1" stop-color="#fde9b0"/></linearGradient></defs><path d="M20 0h140v220c0 30-18 40-30 20-10-20-12-60-26-60s-10 120-34 120-14-90-30-90S30 260 20 260z" fill="url(#g1)"/></svg>
+<svg style="right:-30px;top:30%" width="150" height="360" viewBox="0 0 150 360"><path d="M30 20c0-20 90-30 100 0v300c0 30-26 40-36 10-8-24 2-90-20-90-18 0-8 60-26 60S30 260 30 230z" fill="url(#g1)"/></svg>
+<svg style="left:3%;bottom:6%" width="44" height="44"><defs><linearGradient id="g2"><stop offset="0" stop-color="#fdf3a0"/><stop offset="1" stop-color="#b6f2d8"/></linearGradient></defs><circle cx="22" cy="22" r="22" fill="url(#g2)"/></svg>
+<svg style="right:6%;top:4%" width="40" height="40"><defs><linearGradient id="g3"><stop offset="0" stop-color="#ffd59e"/><stop offset="1" stop-color="#f88aa8"/></linearGradient></defs><circle cx="20" cy="20" r="20" fill="url(#g3)"/></svg>
+<svg style="left:46%;top:1%" width="40" height="40"><circle cx="20" cy="20" r="20" fill="url(#g3)"/></svg>
+<svg style="right:3%;bottom:10%" width="110" height="90" viewBox="0 0 110 90"><path d="M10 15h60L30 50h70l-20 30" fill="none" stroke="#f9a3a8" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg style="left:22%;bottom:1%" width="110" height="90" viewBox="0 0 110 90"><path d="M10 15h60L30 50h70l-20 30" fill="none" stroke="#ffcfa0" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg style="left:1%;top:54%" width="140" height="90" viewBox="0 0 140 90"><circle cx="70" cy="45" r="30" fill="#d6b4fb"/><ellipse cx="70" cy="50" rx="66" ry="14" fill="none" stroke="#ffc9a8" stroke-width="6" transform="rotate(-12 70 50)"/></svg>
+</div>
+
+<div class="wrap">
+<div class="card" id="top">
+<div class="wave"></div>
+<header>
+<label class="search"><input id="find" type="search" placeholder="search notes" aria-label="Search the notes and flashcards"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="none" stroke="var(--coral)" stroke-width="3.5"/><path d="M17 17l6 6" stroke="var(--coral)" stroke-width="3.5" stroke-linecap="round"/></svg></label>
+<nav><a href="#quiz">Quiz</a><a href="#notes">Notes</a></nav>
+<svg class="badge" viewBox="0 0 240 220" role="img" aria-label="Unit 8 badge">
+<circle cx="120" cy="110" r="100" fill="var(--mint)" stroke="var(--line)" stroke-width="3"/>
+<circle cx="120" cy="110" r="88" fill="var(--pink)" stroke="var(--line)" stroke-width="3"/>
+<circle cx="120" cy="110" r="76" fill="var(--card)" stroke="var(--line)" stroke-width="3"/>
+<circle cx="120" cy="110" r="64" fill="var(--mint)" stroke="var(--line)" stroke-width="3"/>
+<path d="M56 110a64 64 0 0 0 128 0z" fill="var(--pink)" stroke="var(--line)" stroke-width="3"/>
+<rect x="4" y="80" width="232" height="58" fill="var(--sun)" stroke="var(--line)" stroke-width="3"/>
+<text x="120" y="118" text-anchor="middle" font-family="Questrial,sans-serif" font-size="25" letter-spacing="9" fill="var(--pur)">UNIT 8</text>
+</svg>
+<nav class="r"><a href="#cards">Flashcards</a><a href="#tips">Tips</a></nav>
+</header>
+
+<style>
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);padding:clamp(20px,3vw,40px) clamp(16px,4vw,56px) clamp(28px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(32px,4.4vw,52px);color:var(--pur);margin-bottom:6px}
+.lead{color:var(--soft);margin:0 0 18px;max-width:60ch}
+.qp{background:var(--panel);border-radius:32px;padding:clamp(18px,3vw,32px);box-shadow:0 10px 30px -18px rgba(120,80,140,.5)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{border:2px solid var(--line);background:transparent;border-radius:99px;padding:6px 14px;min-height:40px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--pur);color:light-dark(#fff,#1d1829);border-color:var(--pur)}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft);margin-bottom:8px;flex-wrap:wrap}
+.qtext{font-size:clamp(18px,2vw,21px);font-weight:500;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opt{text-align:start;border:2px solid var(--pink);background:var(--card);border-radius:18px;padding:12px 16px;min-height:48px;display:flex;gap:12px;align-items:baseline}
+.opt b{font-family:Questrial,sans-serif;color:var(--pur)}
+.opt:hover:not(:disabled){border-color:var(--pur)}
+.opt.ok{border-color:#2fb59a;background:light-dark(#dcfaf2,#1f4f47)}
+.opt.no{border-color:var(--coral);background:light-dark(#ffe2df,#5a2d33)}
+.opt:disabled{cursor:default}
+.why{margin:14px 0 0;padding:14px 16px;border-radius:18px;background:var(--peach)}
+.why strong{color:var(--pur)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.pill{border:0;border-radius:99px;background:var(--pur);color:light-dark(#fff,#1d1829);padding:10px 24px;min-height:44px;font-size:16px}
+.pill.ghost{background:transparent;color:var(--pur);border:2px solid var(--pur)}
+.side{text-align:center}
+.heart{width:min(100%,420px)}
+.dots{display:flex;justify-content:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--pink);border:2px solid var(--line)}
+.dot.on{background:var(--pur)}
+.legend{font-size:14px;color:var(--soft);margin-top:8px}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.heart{width:min(100%,260px)}}
+</style>
+<section class="hero" id="quiz">
+<div>
+<h1>Unit 8 revision</h1>
+<p class="lead">Use existing software components. Answer, read why, and keep going until every topic dot is full.</p>
+<div class="qp" aria-live="polite">
+<div class="chips" id="chips"></div>
+<div id="qbox"></div>
+</div>
+</div>
+<div class="side">
+<svg class="heart" viewBox="0 0 600 500" role="img" aria-label="Your score">
+<path d="M300 110C260 20 130 10 100 100c-20 60 10 130 60 190l140 170 140-170c50-60 80-130 60-190C470 10 340 20 300 110z" fill="var(--pink)" stroke="var(--line)" stroke-width="6" stroke-linejoin="round"/>
+<path d="M300 190c-30-60-120-60-130 0-8 46 30 90 70 130l60 60 60-60c40-40 78-84 70-130-10-60-100-60-130 0z" fill="var(--mint)" stroke="var(--line)" stroke-width="6" stroke-linejoin="round"/>
+<path d="M30 240c0-30 540-30 540 0v90c0 30-540 30-540 0z" fill="var(--peach)" stroke="var(--line)" stroke-width="6"/>
+<path d="M30 240c0 26 540 26 540 0" fill="none" stroke="var(--line)" stroke-width="6"/>
+<text id="ribbon" x="300" y="312" text-anchor="middle" font-family="Questrial,sans-serif" font-size="40" letter-spacing="4" fill="var(--pur)">0 / 0 correct</text>
+</svg>
+<div><button class="pill" id="more" type="button">more</button></div>
+<div class="dots" id="dots"></div>
+<p class="legend" id="legend">One dot per topic. A dot fills when you answer all of its questions correctly.</p>
+</div>
+</section>
+</div>
+
+<style>
+section.band{padding:clamp(36px,6vw,72px) 0 0}
+.band h2{font-size:clamp(30px,4vw,44px);color:var(--pur);margin-bottom:6px}
+.band .lead{margin-bottom:22px}
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.note{border-radius:28px;padding:22px 24px;border:3px solid var(--line);background:var(--panel)}
+.note:nth-child(3n+1){background:light-dark(#fff0f7,#3b2a45)}.note:nth-child(3n+2){background:light-dark(#ecfdf9,#253c43)}.note:nth-child(3n){background:light-dark(#fffbe0,#3d3a2a)}
+.note h3{font-size:22px;margin-bottom:4px}
+.note .k{font-family:Questrial,sans-serif;color:var(--coral);font-size:14px}
+.note ul{margin:10px 0 0;padding-inline-start:20px}
+.note li{margin:5px 0}
+.note code,.why code,.qtext code,.opt code{font-size:.92em;background:light-dark(#f3e8ff,#4b3d6b);padding:1px 5px;border-radius:6px}
+.hide{display:none!important}
+.empty{color:var(--soft)}
+</style>
+<section class="band" id="notes">
+<h2>Key notes</h2>
+<p class="lead">The seven topics of the unit, with what the exam expects you to know.</p>
+<div class="notes" id="notelist"></div>
+<p class="empty hide" id="nonote">No notes match your search.</p>
+</section>
+
+<style>
+.flash{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px}
+.fc{border:3px solid var(--line);border-radius:26px;min-height:170px;padding:18px;background:var(--card);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px;transition:transform .25s}
+.fc:hover{transform:translateY(-3px)}
+.fc .t{font-family:Questrial,sans-serif;font-size:22px;color:var(--pur)}
+.fc .a{font-size:18px}
+.fc .d{font-size:15px}
+.fc.on{background:var(--mint)}
+.fc .h{font-size:13px;color:var(--soft)}
+</style>
+<section class="band" id="cards">
+<h2>Flashcards</h2>
+<p class="lead">Say the meaning out loud, then tap the card to check. Each card shows the term in English and Arabic.</p>
+<div class="flash" id="flash"></div>
+<p class="empty hide" id="nocard">No flashcards match your search.</p>
+</section>
+
+<style>
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;counter-reset:t}
+.tip{background:var(--peach);border-radius:24px;padding:20px 22px}
+.tip h3{font-size:20px;margin-bottom:6px;color:var(--pur)}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:48px 0 8px}
+footer a{color:var(--pur)}
+</style>
+<section class="band" id="tips">
+<h2>Exam tips for Unit 8</h2>
+<p class="lead">How Unit 8 questions are usually set in the CBT, and how to answer them.</p>
+<div class="tips">
+<div class="tip"><h3>Match the tool to its job</h3>Editor writes, compiler (javac) makes bytecode, JVM runs it. Many questions only test this chain.</div>
+<div class="tip"><h3>Read the scenario words</h3>"Fixed requirements" points to Waterfall, "sprints" or "changing needs" to Agile, "prototypes and users" to RAD, "deploy many times a day" to DevOps.</div>
+<div class="tip"><h3>Library or framework?</h3>You call a library when you need it. A framework gives the structure and calls your code.</div>
+<div class="tip"><h3>Know the four OOP words</h3>Encapsulation hides, inheritance reuses, polymorphism changes behaviour, abstraction simplifies.</div>
+<div class="tip"><h3>Git verbs</h3>clone copies, commit saves, push uploads, pull downloads. A pull request asks others to review and merge.</div>
+<div class="tip"><h3>Rule out first</h3>Cross out options from the wrong topic (a database answer to a Java tools question), then choose between what is left.</div>
+</div>
+<footer>Unit 8 · Use Existing Software Components · ITUSD-1-1-3 Associate Diploma in Software Development<br>Your quiz progress is saved in this browser only. <a href="#top">Back to top</a></footer>
+</section>
+</div>
+
+<script>
+{
+const T=["Java tools","OOP","SDLC","Methodologies","Libraries and APIs","Patterns and frameworks","Repositories"];
+const N=[
+{t:0,k:"KLO 1.1",h:"Java programming tools",p:["The <b>editor</b> (or the editor inside an IDE such as Eclipse or NetBeans) is where you write source code in a <code>.java</code> file.","The <b>compiler</b> <code>javac</code> translates the whole file into bytecode in a <code>.class</code> file and reports syntax errors.","An <b>interpreter</b> runs code line by line. The <b>JVM</b> interprets bytecode, so the same <code>.class</code> file runs on any computer with a JVM: Write Once, Run Anywhere.","Run a compiled class with <code>java ClassName</code>."]},
+{t:1,k:"KLO 1.2",h:"Object-oriented programming",p:["A <b>class</b> is a blueprint; an <b>object</b> is an instance made with <code>new</code>.","<b>Encapsulation</b>: private fields, public methods. Other code depends only on the public methods, so the inside can change safely.","<b>Inheritance</b>: <code>class Manager extends Employee</code> means a Manager <i>is an</i> Employee and reuses its code.","<b>Polymorphism</b>: overriding (a subclass redefines a method) and overloading (same name, different parameters)."]},
+{t:2,k:"KLO 1.3",h:"Software development life cycle",p:["Typical phases: feasibility, requirements, design, implementation, testing, deployment and maintenance.","Choosing and planning components happens in <b>design</b>; writing the code that uses them is <b>implementation</b>.","Reused components must still be <b>tested</b> with your own code.","Fixing faults and updating libraries after release is <b>maintenance</b>."]},
+{t:3,k:"KLO 2.1",h:"Development methodologies",p:["<b>Waterfall</b>: one phase after another; suits fixed requirements; late changes are expensive.","<b>Agile</b>: short iterations (in Scrum called sprints) with frequent customer feedback; welcomes change.","<b>RAD</b>: fast prototypes refined with heavy user involvement.","<b>DevOps</b>: development and operations work together, with continuous integration and frequent automated deployment."]},
+{t:4,k:"KLO 2.2",h:"Libraries, components and APIs",p:["A <b>library</b> is an organised collection of reusable code. Java groups classes in packages: <code>java.util</code>, <code>java.io</code>, <code>java.net</code>, <code>java.sql</code>, <code>javax.swing</code>.","Use <code>import java.util.ArrayList;</code> for one class or <code>import java.util.*;</code> for the whole package. Libraries are shipped as <b>JAR</b> files.","An <b>API</b> defines how other code interacts with a component or service.","<b>JDBC</b> connects Java to databases: you need the database name, its location and a driver. Check a library's licence, support and compatibility before using it."]},
+{t:5,k:"KLO 2.3",h:"Patterns, frameworks and idioms",p:["A <b>design pattern</b> is a reusable solution to a common problem, described by problem, context, solution and consequences. Families: creational, structural, behavioural.","Examples: <b>Singleton</b> (one instance only), <b>Factory</b> (creates objects), <b>Adapter</b> (makes incompatible interfaces work together), <b>Observer</b> (notifies listeners of changes).","A <b>framework</b> is a reusable structure that calls your code (for example Spring); your code calls a <b>library</b>.","An <b>idiom</b> is a coding habit natural to one language, such as the Java for-each loop."]},
+{t:6,k:"KLO 2.4",h:"Repository tools",p:["A <b>repository</b> (GitHub, GitLab) stores, shares and versions code.","<b>Version control</b> records every change, so you can see who changed what and go back to an earlier version.","Git verbs: <code>clone</code> copies a repository, <code>commit</code> saves a snapshot, <code>push</code> uploads commits, <code>pull</code> downloads others' changes.","Work on a <b>branch</b>, then open a <b>pull request</b> so the team can review and merge it."]}
+];
+const Q=[
+{t:0,q:"You run <code>javac Hello.java</code> with no errors. What do you type to run the program?",o:["<code>java Hello</code>","<code>javac Hello.class</code>","<code>run Hello.java</code>","<code>java Hello.class.java</code>"],e:"javac produced Hello.class. The java command starts the JVM, which runs the class: you give it the class name, Hello."},
+{t:0,q:"The compiler reports \"';' expected\" on line 12. What type of error is this?",o:["Syntax error","Logic error","Runtime error","Design error"],e:"Breaking the language's rules, such as a missing semicolon, is a syntax error. The compiler finds it before the program can run."},
+{t:0,q:"Which tool translates and runs code one line at a time, without first producing a translated file?",o:["Interpreter","Compiler","Editor","Linker"],e:"An interpreter works line by line. A compiler translates the whole program first."},
+{t:0,q:"Which IDE editor feature shows keywords such as <code>class</code> and <code>public</code> in colour?",o:["Syntax highlighting","Garbage collection","Bytecode verification","Version control"],e:"Syntax highlighting colours parts of the code so it is easier to read and to spot mistakes."},
+{t:0,q:"A program is compiled on Windows. Where can its <code>.class</code> file run?",o:["On any computer that has a JVM","Only on the Windows computer that compiled it","Only after it is compiled again for each computer","Only inside a web browser"],e:"Bytecode is platform independent. Any computer with a Java Virtual Machine can run it."},
+{t:1,q:"What does <code>class Manager extends Employee</code> tell you?",o:["A Manager is an Employee","An Employee is a Manager","A Manager contains an Employee object","The two classes are not related"],e:"extends creates inheritance, an \"is a\" relationship: every Manager is a kind of Employee and inherits its fields and methods."},
+{t:1,q:"How many objects exist after this code? <code>Car a = new Car(); Car b = new Car(); Car c = a;</code>",o:["2","3","1","0"],e:"Each new creates one object, so there are two. c = a copies the reference: c and a point to the same Car."},
+{t:1,q:"A class has <code>print(int x)</code> and <code>print(String s)</code>. What is this called?",o:["Method overloading","Method overriding","Inheritance","Encapsulation"],e:"Overloading means the same method name with different parameter lists in one class. Overriding redefines an inherited method in a subclass."},
+{t:1,q:"Why should other components use a class's public methods instead of its fields?",o:["The class can change inside without breaking them","Public methods always run faster than fields","Fields cannot store any values","It stops the class from being inherited"],e:"This is encapsulation. As long as the public methods stay the same, the hidden implementation can be changed safely."},
+{t:1,q:"Which statement about a class and its objects is correct?",o:["One class can be used to create many objects","Each class can create only one object","An object is the blueprint for a class","Objects can exist without any class"],e:"The class is the blueprint; you can create as many objects (instances) from it as you need."},
+{t:2,q:"The team interviews users to find out what the new system must do. Which SDLC phase is this?",o:["Requirements","Testing","Deployment","Maintenance"],e:"Gathering and analysing what users need is the requirements (analysis) phase."},
+{t:2,q:"After release, a library the system uses gets a bug fix and the team installs it. Which phase is this?",o:["Maintenance","Design","Requirements","Feasibility"],e:"Changes and fixes made after the system is in use belong to maintenance."},
+{t:2,q:"Writing the Java code that calls a chosen library happens in which phase?",o:["Implementation","Requirements","Feasibility","Evaluation"],e:"Implementation (coding) is where the design, including the chosen components, is turned into working code."},
+{t:2,q:"Why is a feasibility study done at the start of a project?",o:["To decide whether the project is worth doing","To test the finished code for bugs","To install the system for users","To write the user manual"],e:"Feasibility checks cost, time, technology and benefit before money is spent on the project."},
+{t:3,q:"A start-up must show working software every two weeks and expects its plans to change. Which methodology fits?",o:["Agile","Waterfall","V-model","Big Bang"],e:"Agile delivers working software in short iterations and adapts to change through regular feedback."},
+{t:3,q:"In Scrum, an Agile method, the short fixed period in which a piece of work is completed is called a:",o:["Sprint","Phase gate","Milestone report","Release plan"],e:"A sprint is a short, fixed time box, usually one to four weeks."},
+{t:3,q:"Which methodology's main weakness is that changes late in the project are costly?",o:["Waterfall","Agile","RAD","DevOps"],e:"Waterfall finishes each phase before the next, so going back to change requirements late is expensive."},
+{t:3,q:"RAD works best when:",o:["Users can give frequent feedback on prototypes","Requirements must never change once agreed","Users are not available during development","The system has no user interface"],e:"RAD depends on quickly built prototypes refined with heavy user involvement."},
+{t:3,q:"A team runs automated tests on every change and releases to the servers several times a day. Which approach is this?",o:["DevOps","Waterfall","Spiral","RAD"],e:"DevOps joins development and operations, with continuous integration and frequent automated deployment."},
+{t:4,q:"A weather app shows forecasts that come from another company's service. What does the app use to get them?",o:["The weather service's API","Its own local database only","A design pattern","A version control system"],e:"An API is the agreed way for one program to request data or services from another."},
+{t:4,q:"Which package would you import to use networking classes such as <code>URL</code> and <code>Socket</code>?",o:["<code>java.net</code>","<code>java.util</code>","<code>java.io</code>","<code>javax.swing</code>"],e:"java.net holds networking classes. java.util is collections, java.io is input/output and javax.swing is GUI."},
+{t:4,q:"What does JDBC let a Java program do?",o:["Connect to and query a database","Draw windows and buttons","Compile code into bytecode","Store code in a repository"],e:"JDBC (Java Database Connectivity) is the Java API for connecting to databases and running SQL."},
+{t:4,q:"Which statement imports every class in the <code>java.util</code> package?",o:["<code>import java.util.*;</code>","<code>import java.util.all;</code>","<code>include java.util;</code>","<code>using java.util.*;</code>"],e:"The * wildcard imports all classes of a package. include and using belong to other languages."},
+{t:4,q:"Before adding a third-party library to a product, what should the team check first?",o:["Its licence, support and compatibility","The colour of its logo","How many pages its website has","Whether its name is easy to spell"],e:"A library must be legally usable, maintained and compatible with your system before you depend on it."},
+{t:4,q:"What is a software component?",o:["A reusable unit with a defined interface","A printed copy of the source code","A single line inside a method","A hardware part inside the computer"],e:"Components, such as classes, libraries and modules, are reusable units that other code uses through their interfaces."},
+{t:5,q:"Which design pattern makes sure a class has only one instance, such as a single settings object?",o:["Singleton","Observer","Adapter","Decorator"],e:"Singleton is a creational pattern that allows one shared instance of a class."},
+{t:5,q:"Which pattern lets many objects be told automatically when another object changes, like event listeners?",o:["Observer","Singleton","Factory","Adapter"],e:"In the Observer pattern, observers subscribe to a subject and are notified of its changes. Java event listeners work this way."},
+{t:5,q:"Which pattern lets two classes with incompatible interfaces work together?",o:["Adapter","Singleton","Observer","Factory"],e:"An Adapter wraps one interface so that it looks like the interface the other class expects."},
+{t:5,q:"What is the key difference between a library and a framework?",o:["Your code calls a library; a framework calls your code","A library is always larger than a framework","Frameworks can only be used for databases","Libraries cannot be reused in other projects"],e:"With a library you stay in control and call it. A framework provides the structure and calls the code you plug into it."},
+{t:5,q:"Which of these is an example of a Java idiom?",o:["Looping through a list with a for-each loop","Drawing a UML class diagram","Choosing the Agile methodology","Storing code on GitHub"],e:"An idiom is a habit natural to one language. The for-each loop is the usual Java way to visit every item."},
+{t:6,q:"Which Git command saves a snapshot of your changes in your local repository?",o:["<code>git commit</code>","<code>git clone</code>","<code>git pull</code>","<code>git push</code>"],e:"commit records a snapshot locally. push then uploads commits to the shared repository."},
+{t:6,q:"Which Git command uploads your local commits to GitHub?",o:["<code>git push</code>","<code>git pull</code>","<code>git clone</code>","<code>git init</code>"],e:"push sends commits to the remote repository. pull brings other people's changes down to you."},
+{t:6,q:"Which command makes a full local copy of a repository that is on GitHub?",o:["<code>git clone</code>","<code>git commit</code>","<code>git push</code>","<code>git merge</code>"],e:"clone downloads the whole repository, with its history, to your computer."},
+{t:6,q:"Why do developers work on a separate branch?",o:["To make changes without affecting the main code","To make the program run faster","To delete the repository's history","To stop others from seeing the project"],e:"A branch keeps new work apart until it is ready to merge into the main branch."},
+{t:6,q:"What is a pull request on GitHub?",o:["A request to review and merge changes into a branch","A command that downloads the newest JVM","A message asking for a password reset","A request to delete a repository"],e:"A pull request lets the team review the changes on a branch before they are merged."}
+];
+const F=[["JVM","آلة جافا الافتراضية","Runs Java bytecode on any computer."],["Bytecode","الشيفرة الوسيطة","Platform-independent output of javac (.class)."],["IDE","بيئة التطوير المتكاملة","Editor, compiler and debugger in one tool."],["Compiler","المُترجِم","Translates the whole program before it runs."],["Interpreter","المفسِّر","Translates and runs code line by line."],["Class","الفئة","Blueprint for creating objects."],["Object","الكائن","An instance of a class."],["Encapsulation","التغليف","Private data reached through public methods."],["Inheritance","الوراثة","A class reuses another with extends."],["Polymorphism","تعدد الأشكال","One method name, different behaviour."],["SDLC","دورة حياة تطوير البرمجيات","Phases from requirements to maintenance."],["Waterfall","نموذج الشلال","Sequential phases; fixed requirements."],["Agile","المنهجية الرشيقة","Short sprints with frequent feedback."],["RAD","التطوير السريع للتطبيقات","Fast prototypes with users involved."],["DevOps","التطوير والعمليات","Continuous integration and deployment."],["Library","المكتبة البرمجية","Organised collection of reusable code."],["API","واجهة برمجة التطبيقات","Defines how components interact."],["JAR","ملف أرشيف جافا","Package file for Java classes."],["JDBC","اتصال جافا بقواعد البيانات","Java API for connecting to databases."],["Design pattern","نمط التصميم","Reusable solution to a common problem."],["Framework","إطار العمل","Reusable structure that calls your code."],["Idiom","الأسلوب الاصطلاحي","Coding habit natural to one language."],["Repository","المستودع","Stores, shares and versions code."],["Version control","التحكم في الإصدارات","Tracks every change to the code."]];
+const KEY="u8-revision-v1";
+let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let topic=-1,order=[],pos=0,missedOnly=false;
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function build(){
+  let ids=Q.map((q,i)=>i).filter(i=>topic<0||Q[i].t===topic);
+  if(missedOnly)ids=ids.filter(i=>S[i]!==true);
+  order=shuffle(ids);pos=0;show();
+}
+function chips(){
+  $('chips').innerHTML=['All topics',...T].map((n,i)=>`<button class="chip" type="button" data-t="${i-1}" aria-pressed="${topic===i-1}">${n}</button>`).join('');
+}
+function stats(){
+  const done=Object.keys(S).length,ok=Object.values(S).filter(v=>v).length;
+  $('ribbon').textContent=`${ok} / ${Q.length} correct`;
+  $('dots').innerHTML=T.map((n,t)=>{const qs=Q.map((q,i)=>i).filter(i=>Q[i].t===t);const full=qs.every(i=>S[i]===true);return `<span class="dot${full?' on':''}" title="${n}" role="img" aria-label="${n}: ${full?'all correct':'not finished'}"></span>`}).join('');
+  return done;
+}
+function show(){
+  stats();
+  if(!order.length){$('qbox').innerHTML=`<p class="qtext">${missedOnly?'No missed questions here. Well done!':'No questions in this topic.'}</p><div class="row"><button class="pill" type="button" data-act="all">Practise all questions</button></div>`;return}
+  if(pos>=order.length){
+    const ok=order.filter(i=>S[i]===true).length;
+    $('qbox').innerHTML=`<p class="qtext">Round finished: ${ok} of ${order.length} correct.</p><p class="lead">${ok===order.length?'Every answer right. Try another topic or the whole unit.':'Go over the notes for anything you missed, then practise the missed questions again.'}</p><div class="row"><button class="pill" type="button" data-act="missed">Practise missed</button><button class="pill ghost" type="button" data-act="again">New round</button></div>`;return}
+  const i=order[pos],q=Q[i],opts=shuffle(q.o.map((t,k)=>({t,k})));
+  $('qbox').innerHTML=`<div class="meta"><span>${T[q.t]}</span><span>Question ${pos+1} of ${order.length}</span></div><p class="qtext">${q.q}</p><div class="opts">${opts.map((o,j)=>`<button class="opt" type="button" data-k="${o.k}"><b>${'ABCD'[j]}</b><span>${o.t}</span></button>`).join('')}</div><div id="fb"></div>`;
+}
+function answer(btn){
+  const i=order[pos],q=Q[i],k=+btn.dataset.k,ok=k===0;
+  S[i]=ok;save();
+  document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(+b.dataset.k===0)b.classList.add('ok');else if(b===btn)b.classList.add('no')});
+  $('fb').innerHTML=`<div class="why"><strong>${ok?'Correct.':'Not quite.'}</strong> ${q.e}</div><div class="row"><button class="pill" type="button" data-act="next">${pos+1<order.length?'Next question':'See results'}</button></div>`;
+  stats();
+  $('fb').querySelector('button').focus();
+}
+$('qbox').addEventListener('click',e=>{
+  const o=e.target.closest('.opt');if(o&&!o.disabled)return answer(o);
+  const a=e.target.closest('[data-act]');if(!a)return;
+  const act=a.dataset.act;
+  if(act==='next'){pos++;show()}
+  else if(act==='missed'){missedOnly=true;build()}
+  else{missedOnly=false;if(act==='all')topic=-1,chips();build()}
+});
+$('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;topic=+c.dataset.t;missedOnly=false;chips();build()});
+$('more').addEventListener('click',()=>{if(pos<order.length&&document.querySelector('.opt:disabled'))pos++;else if(pos>=order.length)build();show();$('quiz').scrollIntoView({behavior:'smooth',block:'start'})});
+$('notelist').innerHTML=N.map(n=>`<article class="note" data-s="${(n.h+' '+n.p.join(' ')).toLowerCase().replace(/<[^>]+>/g,'')}"><span class="k">${n.k}</span><h3>${n.h}</h3><ul>${n.p.map(p=>`<li>${p}</li>`).join('')}</ul><div class="row"><button class="pill ghost" type="button" data-q="${n.t}">Practise this topic</button></div></article>`).join('');
+$('notelist').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;topic=+b.dataset.q;missedOnly=false;chips();build();$('quiz').scrollIntoView({behavior:'smooth'})});
+$('flash').innerHTML=F.map(([t,a,d])=>`<button class="fc" type="button" aria-pressed="false" data-s="${(t+' '+d).toLowerCase()}"><span class="t">${t}</span><span class="h">Tap to check</span></button>`).join('');
+$('flash').addEventListener('click',e=>{const c=e.target.closest('.fc');if(!c)return;const i=[...c.parentNode.children].indexOf(c),[t,a,d]=F[i],on=c.getAttribute('aria-pressed')!=='true';c.setAttribute('aria-pressed',on);c.classList.toggle('on',on);c.innerHTML=on?`<span class="t">${t}</span><span class="a ar" lang="ar">${a}</span><span class="d">${d}</span>`:`<span class="t">${t}</span><span class="h">Tap to check</span>`});
+$('find').addEventListener('input',e=>{
+  const v=e.target.value.trim().toLowerCase();let n=0,c=0;
+  document.querySelectorAll('.note').forEach(x=>{const m=!v||x.dataset.s.includes(v);x.classList.toggle('hide',!m);n+=m});
+  document.querySelectorAll('.fc').forEach(x=>{const m=!v||x.dataset.s.includes(v);x.classList.toggle('hide',!m);c+=m});
+  $('nonote').classList.toggle('hide',n>0);$('nocard').classList.toggle('hide',c>0);
+});
+$('find').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('notes').scrollIntoView({behavior:'smooth'})}});
+chips();build();
+}
+</script>
+</body>
+</html>
